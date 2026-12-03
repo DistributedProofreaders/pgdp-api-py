@@ -1,0 +1,55 @@
+[project]
+name = "pgdp_api"
+version = "0.0.1"
+description = "Python library for the Distributed Proofreaders REST API"
+readme = "README.md"
+license = "MIT"
+license-files = [ "LICENSE.md" ]
+authors = [ { name = "@bpfoley" } ]
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["ruff", "ty"]
+
+[tool.ruff.lint]
+select = [
+    "E", # pycodestyle errors
+    "W", # pycodestyle warnings
+    "F", # pyflakes
+    "I", # isort
+    "N", # pep8-naming
+    "Q", # flake8-quotes
+    "D", # pydocstyle
+    "UP", # pyupgrade
+    "ANN", # flake8-annotations
+    "RUF", # ruff-specific rules
+    "PERF", # perflint
+]
+ignore = [
+    "E501", # line-too-long: Use `ruff format` for formatting
+    "D203", # incorrect-blank-line-before-class
+    "D213", # multi-line-summary-second-line
+]
+
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+possibly-unresolved-reference = "warn"
+blanket-ignore-comment = "error"
+unsound-assignment = "error"
+unsound-yield = "error"
+unsupported-dynamic-base = "warn"
+# missing-type-argument = "error"
+# unsound-return = "error"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[build-system]
+requires = ["uv_build >= 0.13, <0.14"]
+build-backend = "uv_build"
+
+[project.urls]
+Code = "https://github.com/DistributedProofreaders/pgdp-api-py"
+Repository = "https://github.com/DistributedProofreaders/pgdp-api-py.git"
+"Issue tracker" = "https://github.com/distributedProofreaders/pgdp-api-py/issues"
